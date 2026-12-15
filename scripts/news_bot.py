@@ -222,10 +222,13 @@ EXCLUDE_PATTERNS = [
 ]
 # [부산소식] [대구소식] 처럼 지역 소식 머리표가 붙은 연합뉴스 지역 기사
 REGION_TAG = re.compile(r"^\[\s*[가-힣]{2,6}\s*소식\s*\]")
+# 연합뉴스 지역 기사("부산 11월 고용률…") — '경기'는 다른 뜻이 많아 제외 목록에서 뺀다
+REGION_PREFIX = re.compile(
+    r"^(?:부산|대구|인천|광주|대전|울산|세종|충북|충남|전북|전남|경북|경남|강원|제주)\s")
 
 
 def is_excluded(title):
-    if REGION_TAG.search(title):
+    if REGION_TAG.search(title) or REGION_PREFIX.search(title):
         return True
     low = title.lower()
     for p in EXCLUDE_PATTERNS:
