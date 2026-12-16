@@ -5,6 +5,7 @@
 - 중복 판정 1차 기준: 제목 정규화 후 유사도(0.8 이상이면 중복), 최근 24시간 게시분과 비교
 - 링크 해시는 보조 수단
 - 평일 07:00~17:00 (KST) 에만 발행
+- 미국 매체(CNBC) 기사는 밤사이 것까지 모아 한국어 번역 제목으로 함께 발행
 """
 
 import difflib
@@ -38,6 +39,8 @@ FUTURE_TOLERANCE_MINUTES = 10  # 미래 시각으로 찍힌 기사 허용 범위
 DEDUP_HOURS = 24             # 중복 비교 대상: 최근 24시간 게시분
 DEDUP_RATIO = 0.80           # 제목 유사도 이 값 이상이면 중복
 MAX_MESSAGES_PER_RUN = int(os.environ.get("MAX_MESSAGES_PER_RUN", "5"))
+US_MAX_MESSAGES_PER_RUN = int(os.environ.get("US_MAX_MESSAGES_PER_RUN", "3"))
+US_FRESHNESS_HOURS = 12      # 미국장은 밤에 움직이므로 밤사이 기사를 아침에 모아 보낸다
 SEND_INTERVAL_SEC = 60       # 한 실행에서 여러 건이면 1분에 1건
 STATE_KEEP = 500             # state에 보관할 최근 게시 기록 수
 
@@ -55,7 +58,12 @@ FEEDS = {
     "donga_economy": ("https://rss.donga.com/economy.xml", "동아일보 경제"),
     "chosun_economy": ("https://www.chosun.com/arc/outboundfeeds/rss/category/economy/?outputType=xml",
                        "조선일보 경제"),
+    "cnbc_markets": ("https://www.cnbc.com/id/20910258/device/rss/rss.html", "CNBC 마켓"),
+    "cnbc_top": ("https://www.cnbc.com/id/100003114/device/rss/rss.html", "CNBC 톱뉴스"),
 }
+
+# 영어 피드 — 발행 전에 제목을 한국어로 번역한다
+US_FEEDS = {"cnbc_markets", "cnbc_top"}
 
 # 제목에 등장하는 회사명만 붙인다. (표시명, 정규식 패턴들) — 오탐 방지용 lookahead 포함
 COMPANIES = [
@@ -107,6 +115,38 @@ COMPANIES = [
 
 
 _COMPILED = [(name, [re.compile(p) for p in pats]) for name, pats in COMPANIES]
+
+# 미국 종목 — 영어 제목에서 잡아 한국어 이름으로 표기
+US_COMPANIES = [
+    ("엔비디아", [r"\bnvidia\b"]),
+    ("테슬라", [r"\btesla\b"]),
+    ("애플", [r"\bapple\b"]),
+    ("마이크로소프트", [r"\bmicrosoft\b"]),
+    ("아마존", [r"\bamazon\b"]),
+    ("알파벳(구글)", [r"\balphabet\b", r"\bgoogle\b"]),
+    ("메타", [r"\bmeta\b"]),
+    ("브로드컴", [r"\bbroadcom\b"]),
+    ("AMD", [r"\bamd\b"]),
+    ("인텔", [r"\bintel\b"]),
+    ("마이크론", [r"\bmicron\b"]),
+    ("TSMC", [r"\btsmc\b", r"\btaiwan semiconductor\b"]),
+    ("퀄컴", [r"\bqualcomm\b"]),
+    ("팔란티어", [r"\bpalantir\b"]),
+    ("넷플릭스", [r"\bnetflix\b"]),
+    ("JP모건", [r"\bjpmorgan\b", r"\bj\.p\. morgan\b"]),
+    ("골드만삭스", [r"\bgoldman\b"]),
+    ("보잉", [r"\bboeing\b"]),
+    ("월마트", [r"\bwalmart\b"]),
+    ("벼크셔해서웨이", [r"\bberkshire\b"]),
+    ("코인베이스", [r"\bcoinbase\b"]),
+    ("오라클", [r"\boracle\b"]),
+    ("세일즈포스", [r"\bsalesforce\b"]),
+    ("스타벅스", [r"\bstarbucks\b"]),
+    ("디즈니", [r"\bdisney\b"]),
+    ("코스트코", [r"\bcostco\b"]),
+    ("쉬바브", [r"\bcharles schwab\b"]),
+]
+_US_COMPILED = [(name, [re.compile(p, re.IGNORECASE) for p in pats]) for name, pats in US_COMPANIES]
 
 
 def log(msg):
@@ -237,6 +277,15 @@ def is_excluded(title):
     return False
 
 
+# 주식·경제와 무관한 섹션 링크는 통째로 버린다
+EXCLUDE_LINK_PATTERNS = ["/startup_story/"]
+
+
+def is_excluded_link(link):
+    low = (link or "").lower()
+    return any(p in low for p in EXCLUDE_LINK_PATTERNS)
+
+
 def detect_companies(title):
     found = []
     for name, patterns in _COMPILED:
@@ -259,6 +308,37 @@ def fetch_feed(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.read()
+
+
+def translate_ko(text):
+    """영어 제목을 한국어로 바꾼다. 실패하면 None."""
+    if not text:
+        return None
+    q = urllib.parse.urlencode({"client": "gtx", "sl": "en", "tl": "ko", "dt": "t", "q": text})
+    req = urllib.request.Request("https://translate.googleapis.com/translate_a/single?" + q,
+                                 headers={"User-Agent": UA})
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            out = "".join(seg[0] for seg in payload[0] if seg and seg[0])
+            out = strip_html(out).strip()
+            if out:
+                return out
+        except Exception as exc:
+            log(f"[warn] 번역 실패({attempt + 1}): {exc}")
+            time.sleep(2)
+    return None
+
+
+def detect_us_companies(title):
+    found = []
+    for name, patterns in _US_COMPILED:
+        for p in patterns:
+            if p.search(title):
+                found.append(name)
+                break
+    return found
 
 
 def strip_html(text):
@@ -285,12 +365,13 @@ def collect_items(now):
             pub = parse_pubdate(node.findtext("pubDate"))
             if not title or not link or not pub:
                 continue
+            is_us = key in US_FEEDS
             age_min = (now - pub).total_seconds() / 60.0
-            if age_min > FRESHNESS_MINUTES:
+            if age_min > (US_FRESHNESS_HOURS * 60 if is_us else FRESHNESS_MINUTES):
                 continue
             if age_min < -FUTURE_TOLERANCE_MINUTES:
                 continue
-            if is_excluded(title):
+            if is_excluded(title) or is_excluded_link(link):
                 continue
             items.append({
                 "feed": label,
@@ -299,6 +380,7 @@ def collect_items(now):
                 "pub": pub,
                 "hash": link_hash(link),
                 "norm": normalize_title(title),
+                "us": is_us,
             })
             count += 1
         log(f"[feed] {label}: 후보 {count}건")
@@ -345,6 +427,17 @@ def recent_history(state, now):
 
 # ---------------------------------------------------------------- 텔레그램
 def build_message(item):
+    if item.get("us"):
+        ko = translate_ko(item["title"])
+        lines = [("🇺🇸 " + ko) if ko else ("🇺🇸 " + item["title"])]
+        if ko and ko != item["title"]:
+            lines.append(item["title"])
+        comps = detect_us_companies(item["title"])
+        if comps:
+            lines.append("관련종목: " + ", ".join(comps))
+        lines.append(item["link"])
+        return "\n".join(lines)
+
     lines = [item["title"]]
     comps = detect_companies(item["title"])
     if comps:
@@ -414,10 +507,15 @@ def main():
         log("[done] 새 후보 없음")
         return 0
 
-    candidates.sort(key=lambda x: x["pub"])
-    if len(candidates) > MAX_MESSAGES_PER_RUN:
-        log(f"[limit] 후보 {len(candidates)}건 중 최신 {MAX_MESSAGES_PER_RUN}건만 발행")
-        candidates = candidates[-MAX_MESSAGES_PER_RUN:]
+    kr = sorted([c for c in candidates if not c.get("us")], key=lambda x: x["pub"])
+    us = sorted([c for c in candidates if c.get("us")], key=lambda x: x["pub"])
+    if len(kr) > MAX_MESSAGES_PER_RUN:
+        log(f"[limit] 국내 후보 {len(kr)}건 중 최신 {MAX_MESSAGES_PER_RUN}건만 발행")
+        kr = kr[-MAX_MESSAGES_PER_RUN:]
+    if len(us) > US_MAX_MESSAGES_PER_RUN:
+        log(f"[limit] 미국 후보 {len(us)}건 중 최신 {US_MAX_MESSAGES_PER_RUN}건만 발행")
+        us = us[-US_MAX_MESSAGES_PER_RUN:]
+    candidates = sorted(kr + us, key=lambda x: x["pub"])
 
     sent_this_run = []
     batch_norms = []  # (norm, title)
