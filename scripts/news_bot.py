@@ -11,6 +11,7 @@
 import difflib
 import hashlib
 import json
+from html import escape as html_escape
 import os
 import re
 import sys
@@ -471,23 +472,26 @@ def recent_history(state, now):
 
 
 # ---------------------------------------------------------------- 텔레그램
+def esc(text):
+    return html_escape(text or "", quote=False)
+
+
 def build_message(item):
     if item.get("us"):
         ko = translate_ko(item["title"])
-        lines = [("🇺🇸 " + ko) if ko else ("🇺🇸 " + item["title"])]
+        label = esc(ko or item["title"])
+        lines = [f'🇺🇸 <a href="{esc(item["link"])}">{label}</a>']
         if ko and ko != item["title"]:
-            lines.append(item["title"])
+            lines.append(esc(item["title"]))
         comps = detect_us_companies(item["title"])
         if comps:
-            lines.append("관련종목: " + ", ".join(comps))
-        lines.append(item["link"])
+            lines.append("관련종목: " + esc(", ".join(comps)))
         return "\n".join(lines)
 
-    lines = [item["title"]]
+    lines = [f'<a href="{esc(item["link"])}">{esc(item["title"])}</a>']
     comps = detect_companies(item["title"])
     if comps:
-        lines.append("관련종목: " + ", ".join(comps))
-    lines.append(item["link"])
+        lines.append("관련종목: " + esc(", ".join(comps)))
     return "\n".join(lines)
 
 
@@ -495,6 +499,7 @@ def send_message(text, retry=True):
     data = urllib.parse.urlencode({
         "chat_id": CHAT_ID,
         "text": text,
+        "parse_mode": "HTML",
         "disable_web_page_preview": "false",
         "disable_notification": "false",
     }).encode("utf-8")
