@@ -1,0 +1,28 @@
+name: news
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: news
+  cancel-in-progress: false
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/news_bot.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: "-1002159660012"
+      - if: always()
+        run: |
+          git config user.name newsbot
+          git config user.email newsbot@users.noreply.github.com
+          git add state/seen.json || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "state update"
+          git pull --rebase --autostash origin main
+          git push origin main
