@@ -49,18 +49,25 @@ RSS에서 새 기사 **제목 + 관련종목 + 원문 링크**만 골라 텔레�
 
 ## 수동 실행
 
-GitHub → Actions → `assetmaster-news` → **Run workflow**.
-`max_posts`로 이번 실행 건수를, `dry_run=true`로 실제 전송 없이 로그만 확인할 수 있습니다.
+GitHub → Actions → `news` → **Run workflow** (한 번 누르면 최대 5건 발송).
 
 ```bash
-gh workflow run news.yml --repo <owner>/assetmaster-news -f max_posts=1 -f dry_run=false
-gh run list --repo <owner>/assetmaster-news --limit 3
+gh workflow run news.yml --repo jaejuniya-cell/Public
+gh run list --repo jaejuniya-cell/Public --limit 3
+gh run view <run_id> --repo jaejuniya-cell/Public --log
 ```
+
+실제 전송 없이 로그만 보려면 로컬에서 `DRY_RUN=1 python3 scripts/news_bot.py`.
+
+> 참고: `.github/workflows/news.yml`은 저장소 소유자 계정으로 웹에서 만들어졌고,
+> 이 자동화 도구의 GitHub 연결에는 workflow 파일 쓰기 권한이 없어 스크립트로는 수정할 수 없습니다.
+> 워크플로 자체(cron 주기, 실행 조건)를 바꾸려면 GitHub 웹에서 그 파일을 직접 고쳐 주세요.
+> 피드 목록·발행 창·건수 제한 같은 동작은 `scripts/news_bot.py`와 `state/`로 관리되므로 그대로 커밋하면 됩니다.
 
 ## 토큰 로테이션(간단히)
 
 1. 텔레그램 `@BotFather` → `/mybots` → `@asset_master_bot` → **API Token** → **Revoke current token**
-2. 새 토큰을 저장소 시크릿에 교체: `gh secret set TELEGRAM_BOT_TOKEN --repo <owner>/assetmaster-news`
+2. 새 토큰을 저장소 시크릿에 교체: `gh secret set TELEGRAM_BOT_TOKEN --repo jaejuniya-cell/Public` (또는 저장소 Settings → Secrets and variables → Actions에서 Update)
    (볼트의 named secret `TELEGRAM_BOT_TOKEN`도 같은 값으로 갱신)
 3. Actions에서 수동 실행해 1건 발송되는지 확인
 
