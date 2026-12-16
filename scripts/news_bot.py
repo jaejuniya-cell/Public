@@ -41,6 +41,8 @@ DEDUP_HOURS = 24             # 중복 비교 대상: 최근 24시간 게시분
 DEDUP_RATIO = 0.80           # 제목 유사도 이 값 이상이면 중복
 MAX_MESSAGES_PER_RUN = int(os.environ.get("MAX_MESSAGES_PER_RUN", "5"))
 US_MAX_MESSAGES_PER_RUN = int(os.environ.get("US_MAX_MESSAGES_PER_RUN", "3"))
+US_INTERVAL_MINUTES = int(os.environ.get("US_INTERVAL_MINUTES", "30"))  # 미국 묶음은 30분에 한 번만
+US_INTERVAL_MINUTES_EFFECTIVE = max(US_INTERVAL_MINUTES - 4, 5)
 US_FRESHNESS_HOURS = 12      # 미국장은 밤에 움직이므로 밤사이 기사를 아침에 모아 보낸다
 SEND_INTERVAL_SEC = 60       # 한 실행에서 여러 건이면 1분에 1건
 STATE_KEEP = 500             # state에 보관할 최근 게시 기록 수
@@ -559,6 +561,17 @@ def main():
 
     kr = sorted([c for c in candidates if not c.get("us")], key=lambda x: x["pub"])
     us = sorted([c for c in candidates if c.get("us")], key=lambda x: x["pub"])
+
+    # 미국 묶음은 30분에 한 번만 내보낸다 (10분 회차 중 3회에 1회)
+    last_us = state.get("last_us_at")
+    if us and last_us:
+        try:
+            gap = (now - datetime.fromisoformat(last_us)).total_seconds() / 60.0
+        except ValueError:
+            gap = US_INTERVAL_MINUTES
+        if gap < US_INTERVAL_MINUTES_EFFECTIVE:
+            log(f"[us] 마지막 발행 {gap:.0f}분 전 — 다음 30분 회차까지 미국 뉴스 보류")
+            us = []
     if len(kr) > MAX_MESSAGES_PER_RUN:
         log(f"[limit] 국내 후보 {len(kr)}건 중 최신 {MAX_MESSAGES_PER_RUN}건만 발행")
         kr = kr[-MAX_MESSAGES_PER_RUN:]
@@ -608,6 +621,10 @@ def main():
         save_state(state)
         log(f"[sent] msg_id={msg_id} {sent_at.isoformat(timespec='seconds')} {item['title'][:60]}")
         log(f"        https://t.me/asset_master2/{msg_id}")
+
+    if not DRY_RUN and any(r.get("feed") in {FEEDS[k][1] for k in US_FEEDS} for r in sent_this_run):
+        state["last_us_at"] = now_kst().isoformat(timespec="seconds")
+        save_state(state)
 
     if not DRY_RUN and sent_this_run:
         save_state(state)
