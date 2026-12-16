@@ -341,6 +341,49 @@ def detect_us_companies(title):
     return found
 
 
+# 미국 뉴스는 '대형주·시장을 움직이는 것'만 고른다
+US_MARKET_KEYWORDS = [
+    "dow", "s&p", "nasdaq", "futures", "fed", "federal reserve", "fomc",
+    "rate cut", "rate hike", "inflation", "cpi", "jobs report", "payrolls",
+    "treasury", "yields", "tariff", "export control", "selloff", "sell-off",
+    "rally", "wall street", "stock market", "big tech", "semiconductor",
+    "bank of japan", "ecb", "oil prices", "bitcoin",
+]
+US_MOVE_KEYWORDS = [
+    "surge", "soar", "jump", "skyrocket", "sink", "plunge", "tumble", "slump",
+    "slide", "fall", "falls", "fell", "rise", "rises", "climb", "gain", "gains",
+    "drop", "drops", "record high", "record low", "crash", "selloff",
+    "beat", "beats", "miss", "misses", "guidance", "forecast", "earnings",
+    "results", "layoff", "layoffs", "bankrupt", "acquisition", "merger", "buyout", "ipo",
+    "halt", "halted", "recall", "lawsuit", "probe", "antitrust", "approval",
+]
+US_EXCLUDE = [
+    "cramer", "price target", "upgrade", "downgrade", "rating", "top picks",
+    "here's what", "how to invest", "401(k)", "retirement", "credit card",
+    "personal finance", "health", "travel", "recipe",
+]
+
+
+def _kw(pattern):
+    # 단어 경계로만 매칭한다 ("fed"가 "federal"에 걸리는 것을 막는다)
+    return re.compile(r"(?<![a-z])" + pattern + r"(?![a-z])", re.IGNORECASE)
+
+
+_US_MARKET_RE = [_kw(re.escape(k)) for k in US_MARKET_KEYWORDS]
+_US_MOVE_RE = [_kw(re.escape(k)) for k in US_MOVE_KEYWORDS]
+_US_EXCLUDE_RE = [_kw(re.escape(k)) for k in US_EXCLUDE]
+
+
+def us_is_notable(title):
+    if any(r.search(title) for r in _US_EXCLUDE_RE):
+        return False
+    if any(r.search(title) for r in _US_MARKET_RE):
+        return True
+    if detect_us_companies(title) and any(r.search(title) for r in _US_MOVE_RE):
+        return True
+    return False
+
+
 def strip_html(text):
     text = re.sub(r"<[^>]+>", "", text or "")
     text = (text.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
@@ -372,6 +415,8 @@ def collect_items(now):
             if age_min < -FUTURE_TOLERANCE_MINUTES:
                 continue
             if is_excluded(title) or is_excluded_link(link):
+                continue
+            if is_us and not us_is_notable(title):
                 continue
             items.append({
                 "feed": label,
