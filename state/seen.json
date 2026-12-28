@@ -2,24 +2,6 @@
  "version": 2,
  "sent": [
   {
-   "h": "3452c0be1ee9d6b3",
-   "t": "전국재건축조합청와대앞재초환폐지요구",
-   "title": "전국재건축조합, 청와대 앞 “재초환 폐지” 요구",
-   "at": "2026-12-16T13:09:04+09:00",
-   "link": "https://www.chosun.com/economy/real_estate/2026/12/16/EDYIQFGCSRHZTDI62QKY677MHE/",
-   "msg_id": 60721,
-   "feed": "조선일보 경제"
-  },
-  {
-   "h": "107b86a5a0d5a58c",
-   "t": "부모뒷바라지11아이성적67는타고난다",
-   "title": "부모 뒷바라지 11%… 아이 성적 67%는 ‘타고난다’",
-   "at": "2026-12-16T13:44:41+09:00",
-   "link": "https://www.chosun.com/economy/science/2026/12/16/IPZ45I6OFBBBXN7WI4IB4NBWXM/",
-   "msg_id": 60723,
-   "feed": "조선일보 경제"
-  },
-  {
    "h": "e1a2928cbf17ed14",
    "t": "절반이무이자라더니자동차세할부수수료73내는이유",
    "title": "“절반이 무이자라더니”…자동차세 할부 수수료 73% 내는 이유",
@@ -4500,8 +4482,26 @@
    "link": "https://www.yna.co.kr/view/AKR20261229010351072",
    "msg_id": 61324,
    "feed": "연합뉴스 마켓+"
+  },
+  {
+   "h": "236a0b82120fb863",
+   "t": "ai투자빚의역습빅테크부도보험료사상최고",
+   "title": "AI 투자 '빚의 역습'…빅테크 부도보험료 사상 최고",
+   "at": "2026-12-29T08:03:44+09:00",
+   "link": "https://www.yna.co.kr/view/AKR20261229017200009",
+   "msg_id": 61328,
+   "feed": "연합뉴스 마켓+"
+  },
+  {
+   "h": "9cb004a0b54b0b39",
+   "t": "sk서진시스템ess사업정상화에신사업성장기대병목해소의적임자",
+   "title": "SK證 “서진시스템, ESS 사업 정상화에 신사업 성장 기대…병목 해소의 적임자”",
+   "at": "2026-12-29T08:04:45+09:00",
+   "link": "https://www.chosun.com/economy/stock-finance/2026/12/29/GM3GIZTFGNRTCODGMIZWGYZSHA/",
+   "msg_id": 61329,
+   "feed": "조선일보 경제"
   }
  ],
- "updated_at": "2026-12-29T07:32:55+09:00",
+ "updated_at": "2026-12-29T08:04:45+09:00",
  "last_us_at": "2026-12-29T07:32:55+09:00"
 }
