@@ -2,60 +2,6 @@
  "version": 2,
  "sent": [
   {
-   "h": "cc1632a8f18c03f9",
-   "t": "잔상없는720hzoledlg디스플레이게이밍모니터시장공략",
-   "title": "잔상 없는 720Hz OLED…LG디스플레이, 게이밍 모니터 시장 공략",
-   "at": "2026-12-16T15:45:27+09:00",
-   "link": "https://www.donga.com/news/Economy/article/all/20261216/135211445/1",
-   "msg_id": 60742,
-   "feed": "동아일보 경제"
-  },
-  {
-   "h": "d3dc148905cd730b",
-   "t": "연속적자난삼성전자완제품임원600명내년연봉동결",
-   "title": "연속 적자 난 삼성전자 완제품 임원 600명, 내년 연봉 동결",
-   "at": "2026-12-16T15:46:27+09:00",
-   "link": "https://www.chosun.com/economy/tech_it/2026/12/16/SS32JQS6VNCULA7LIVEFHCBHNM/",
-   "msg_id": 60743,
-   "feed": "조선일보 경제"
-  },
-  {
-   "h": "aad6f5d495787e25",
-   "t": "신현송한은은행정기관아니다지방이전설에정면반기",
-   "title": "[속보]신현송 “한은은 행정기관 아니다” 지방이전설에 정면 반기",
-   "at": "2026-12-16T15:47:28+09:00",
-   "link": "https://www.donga.com/news/Economy/article/all/20261216/135211983/1",
-   "msg_id": 60744,
-   "feed": "동아일보 경제"
-  },
-  {
-   "h": "9d361289d65d447a",
-   "t": "의회ai칩우회유출점검등10개국수출내역요구",
-   "title": "美의회, AI칩 中 우회 유출 점검…韓 등 10개국 수출 내역 요구",
-   "at": "2026-12-16T15:48:29+09:00",
-   "link": "https://www.donga.com/news/Inter/article/all/20261216/135210224/1",
-   "msg_id": 60745,
-   "feed": "동아일보 경제"
-  },
-  {
-   "h": "e5093ba4f68ad833",
-   "t": "한은지방이전은몸에서심장분리노조이어신현송도반발",
-   "title": "“한은 지방 이전은 몸에서 심장 분리”…노조 이어 신현송도 반발",
-   "at": "2026-12-16T16:43:20+09:00",
-   "link": "https://www.donga.com/news/Economy/article/all/20261216/135212127/1",
-   "msg_id": 60746,
-   "feed": "동아일보 경제"
-  },
-  {
-   "h": "9fba6b39d596322b",
-   "t": "현대자동차그룹2035년까지전기차충전기25만대로확대",
-   "title": "현대차그룹, 2035년까지 전기차 충전기 25만 대로 확대",
-   "at": "2026-12-16T16:44:20+09:00",
-   "link": "https://www.donga.com/news/Economy/article/all/20261216/135212527/1",
-   "msg_id": 60747,
-   "feed": "동아일보 경제"
-  },
-  {
    "h": "1d73dbc38ec68cfc",
    "t": "추워야돈버는데이상고온에백화점한파",
    "title": "추워야 돈 버는데…이상고온에 백화점株 ‘한파’",
@@ -4500,8 +4446,62 @@
    "link": "https://www.donga.com/news/Economy/article/all/20261229/135282688/1",
    "msg_id": 61345,
    "feed": "동아일보 경제"
+  },
+  {
+   "h": "868ea78186af521b",
+   "t": "starbuckstotestnewfooditemsin2027asturnaroundgainssteam",
+   "title": "Starbucks to test new food items in 2027 as turnaround gains steam",
+   "at": "2026-12-30T08:54:41+09:00",
+   "link": "https://www.cnbc.com/2026/12/29/starbucks-2027-food-menu-tests.html",
+   "msg_id": 61356,
+   "feed": "CNBC 톱뉴스"
+  },
+  {
+   "h": "af12aebf732164cf",
+   "t": "삼성전자내달4일오디세이게이밍모니터신제품공개",
+   "title": "삼성전자, 내달 4일 '오디세이 게이밍 모니터' 신제품 공개",
+   "at": "2026-12-30T08:55:42+09:00",
+   "link": "https://www.yna.co.kr/view/AKR20261230027400003",
+   "msg_id": 61357,
+   "feed": "연합뉴스 경제"
+  },
+  {
+   "h": "f9fdbdf196fd14cf",
+   "t": "호남첫래미안들어선다삼성물산광주신가동재개발수주",
+   "title": "호남 첫 래미안 들어선다… 삼성물산, 광주 신가동 재개발 수주",
+   "at": "2026-12-30T08:56:42+09:00",
+   "link": "https://www.chosun.com/economy/real_estate/2026/12/30/MNTDQZRVGE3TGNZVGQZWGMDDMU/",
+   "msg_id": 61358,
+   "feed": "조선일보 경제"
+  },
+  {
+   "h": "448c763fa09cac82",
+   "t": "태웅로직스인니법인물류유통서비스할랄인증취득",
+   "title": "태웅로직스 인니 법인, 물류 유통서비스 할랄 인증 취득",
+   "at": "2026-12-30T08:57:43+09:00",
+   "link": "https://view.asiae.co.kr/article/2026123008415050207",
+   "msg_id": 61359,
+   "feed": "아시아경제 증권"
+  },
+  {
+   "h": "3777bd7496648020",
+   "t": "소진공정책자금길잡이공공기관서비스개선과제로선정",
+   "title": "소진공 '정책자금 길잡이', 공공기관 서비스 개선 과제로 선정",
+   "at": "2026-12-30T08:58:44+09:00",
+   "link": "https://www.yna.co.kr/view/AKR20261230025200030",
+   "msg_id": 61360,
+   "feed": "연합뉴스 경제"
+  },
+  {
+   "h": "dce234f93547ab9c",
+   "t": "오리온저당제품14종으로세계시장공략매출500억원눈앞",
+   "title": "오리온, 저당 제품 14종으로 세계 시장 공략…매출 500억원 눈앞",
+   "at": "2026-12-30T08:59:44+09:00",
+   "link": "https://www.yna.co.kr/view/AKR20261230027700030",
+   "msg_id": 61361,
+   "feed": "연합뉴스 경제"
   }
  ],
- "updated_at": "2026-12-29T11:33:32+09:00",
- "last_us_at": "2026-12-29T09:33:27+09:00"
+ "updated_at": "2026-12-30T08:59:44+09:00",
+ "last_us_at": "2026-12-30T08:59:44+09:00"
 }
