@@ -2,42 +2,6 @@
  "version": 2,
  "sent": [
   {
-   "h": "5fe1a719e6864e1f",
-   "t": "기술주마이크론애플계약협력설에급등",
-   "title": "美기술주, 마이크론-애플 계약·中 협력설에 급등",
-   "at": "2026-12-17T07:01:46+09:00",
-   "link": "https://www.yna.co.kr/view/AKR20261217011500009",
-   "msg_id": 60755,
-   "feed": "연합뉴스 마켓+"
-  },
-  {
-   "h": "1d62e20b92a7edfa",
-   "t": "너무떨어졌나반도체반등에모처럼웃은증시월가월부",
-   "title": "“너무 떨어졌나” 반도체 반등에 모처럼 웃은 美증시 [월가월부]",
-   "at": "2026-12-17T07:02:46+09:00",
-   "link": "https://www.mk.co.kr/news/economy/12236234",
-   "msg_id": 60756,
-   "feed": "매일경제 경제"
-  },
-  {
-   "h": "1e37f30b9e5e8127",
-   "t": "클릭e종목항공유가격급락이익직결제주항공목표가상향",
-   "title": "[클릭 e종목]\"항공유 가격 급락, 이익 직결...제주항공 목표가 상향\"",
-   "at": "2026-12-17T07:03:47+09:00",
-   "link": "https://view.asiae.co.kr/article/2026121618500426634",
-   "msg_id": 60757,
-   "feed": "아시아경제 증권"
-  },
-  {
-   "h": "e4230446822f92be",
-   "t": "이것이진짜제대로말린국내산쥐포쥐치4마리들어간대형1장7330원단독특가",
-   "title": "이것이 진짜 제대로 말린 국내산 쥐포, 쥐치 4마리 들어간 대형 1장 7330원 단독 특가",
-   "at": "2026-12-17T07:36:47+09:00",
-   "link": "https://www.chosun.com/economy/startup_story/2026/12/17/A37R2IEEFRCM5AFDEEBFB6QJ2M/",
-   "msg_id": 60759,
-   "feed": "조선일보 경제"
-  },
-  {
    "h": "0024c0635a35e197",
    "t": "삼성전자sp500고배당주배당수익률크게상회더욱차별화될것클릭e종목",
    "title": "\"삼성전자 S&P 500 고배당주 배당수익률 크게 상회…더욱 차별화될 것\"[클릭e종목]",
@@ -4500,8 +4464,44 @@
    "link": "https://www.yna.co.kr/view/AKR20261230035400062",
    "msg_id": 61365,
    "feed": "연합뉴스 경제"
+  },
+  {
+   "h": "0be12005835f18db",
+   "t": "chinasstockmarketisheadedforitsworstyearsince2022hereswhattoexpectin2027",
+   "title": "China's stock market is headed for its worst year since 2022. Here’s what to expect in 2027",
+   "at": "2026-12-30T10:02:19+09:00",
+   "link": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+   "msg_id": 61366,
+   "feed": "CNBC 톱뉴스"
+  },
+  {
+   "h": "909b9e0142cf0529",
+   "t": "내수부진에50관세까지정부내년초첫철강5개년계획발표",
+   "title": "내수 부진에 美 50% 관세까지… 정부, 내년 초 첫 ‘철강 5개년 계획’ 발표",
+   "at": "2026-12-30T10:03:20+09:00",
+   "link": "https://www.chosun.com/economy/industry-company/2026/12/30/RMVTHEUM4NBHBN4IDMCIDCKPNI/",
+   "msg_id": 61367,
+   "feed": "조선일보 경제"
+  },
+  {
+   "h": "55e4563ba7ef3a76",
+   "t": "인사부국증권",
+   "title": "[인사] 부국증권",
+   "at": "2026-12-30T10:04:21+09:00",
+   "link": "https://www.yna.co.kr/view/AKR20261230052500008",
+   "msg_id": 61368,
+   "feed": "연합뉴스 마켓+"
+  },
+  {
+   "h": "776e1b06d2e0e063",
+   "t": "우리금융ai로내부통제강화142개항목통합관리",
+   "title": "우리금융, AI로 내부통제 강화…142개 항목 통합 관리",
+   "at": "2026-12-30T10:05:21+09:00",
+   "link": "https://www.yna.co.kr/view/AKR20261230051800002",
+   "msg_id": 61369,
+   "feed": "연합뉴스 마켓+"
   }
  ],
- "updated_at": "2026-12-30T09:13:02+09:00",
- "last_us_at": "2026-12-30T08:59:44+09:00"
+ "updated_at": "2026-12-30T10:05:21+09:00",
+ "last_us_at": "2026-12-30T10:05:21+09:00"
 }
