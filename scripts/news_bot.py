@@ -35,6 +35,12 @@ WINDOW_START_HOUR = 7
 WINDOW_END_HOUR = 17
 WINDOW_WEEKDAYS = {0, 1, 2, 3, 4}  # 월~금
 
+# 한국 증시 휴장일 (KST 날짜 YYYY-MM-DD) — 이 날은 발행 창이어도 발행하지 않는다
+KRX_HOLIDAYS = {
+    "2026-12-31",  # 연말 휴장
+    "2027-01-01",  # 신정
+}
+
 FRESHNESS_MINUTES = 30       # 발행 후 30분이 지난 기사는 건너뛴다
 FUTURE_TOLERANCE_MINUTES = 10  # 미래 시각으로 찍힌 기사 허용 범위
 DEDUP_HOURS = 24             # 중복 비교 대상: 최근 24시간 게시분
@@ -541,6 +547,11 @@ def send_message(text, retry=True):
 def main():
     now = now_kst()
     log(f"[start] {now.isoformat(timespec='seconds')} KST (DRY_RUN={DRY_RUN}, MAX={MAX_MESSAGES_PER_RUN})")
+
+    today = now.strftime("%Y-%m-%d")
+    if today in KRX_HOLIDAYS:
+        log(f"[skip] 휴장일({today}) — 종료")
+        return 0
 
     if not in_window(now):
         log("[skip] 발행 창(평일 07:00~17:00 KST) 밖 — 종료")
