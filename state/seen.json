@@ -2,42 +2,6 @@
  "version": 2,
  "sent": [
   {
-   "h": "1cc638ccfc67596f",
-   "t": "클릭e종목와이지엔터베몬체급up목표가",
-   "title": "[클릭 e종목]\"와이지엔터, '베몬' 체급 UP…목표가↑\"",
-   "at": "2026-12-17T10:01:31+09:00",
-   "link": "https://view.asiae.co.kr/article/2026121709553002061",
-   "msg_id": 60799,
-   "feed": "아시아경제 증권"
-  },
-  {
-   "h": "1ac250e89e5725bf",
-   "t": "실적개선주주환원기대감에지주사장초반강세",
-   "title": "[특징주] 실적 개선·주주환원 기대감에 지주사 장 초반 강세",
-   "at": "2026-12-17T10:43:43+09:00",
-   "link": "https://www.yna.co.kr/view/AKR20261217072400008",
-   "msg_id": 60800,
-   "feed": "연합뉴스 경제"
-  },
-  {
-   "h": "2579e97a6b4d2c6c",
-   "t": "민주당탄핵소추안에85쪽탄핵반대보고서로맞불놓는국힘",
-   "title": "민주당 탄핵소추안에 85쪽 탄핵 반대 보고서로 맞불 놓는 국힘",
-   "at": "2026-12-17T10:44:44+09:00",
-   "link": "https://www.chosun.com/economy/economy_general/2026/12/17/MQYDEZLFMUZDAMBXGAZTOYLFMI/",
-   "msg_id": 60801,
-   "feed": "조선일보 경제"
-  },
-  {
-   "h": "4a0fd6bcbad3a4e3",
-   "t": "로블록스e스포츠시장진출확대국가대항전정식종목채택",
-   "title": "로블록스, e스포츠 시장 진출 확대…국가대항전 정식 종목 채택",
-   "at": "2026-12-17T10:45:45+09:00",
-   "link": "https://www.chosun.com/economy/tech_it/2026/12/17/G42WEYRXGE3DKMDEG5RDQM3GGM/",
-   "msg_id": 60802,
-   "feed": "조선일보 경제"
-  },
-  {
    "h": "a85941900e000acd",
    "t": "인사nh투자증권",
    "title": "[인사] NH투자증권",
@@ -4500,8 +4464,44 @@
    "link": "https://www.chosun.com/economy/economy_general/2026/12/30/ULRSHWQSS5EIBME72VZ7T473D4/",
    "msg_id": 61394,
    "feed": "조선일보 경제"
+  },
+  {
+   "h": "3a63b05dc627dbb5",
+   "t": "세종이전반발한은예보에세종시장국회의원대화손짓",
+   "title": "'세종이전 반발' 한은·예보에 세종시장·국회의원, 대화 손짓",
+   "at": "2026-12-30T16:20:08+09:00",
+   "link": "https://www.yna.co.kr/view/AKR20261230137400063",
+   "msg_id": 61395,
+   "feed": "연합뉴스 경제"
+  },
+  {
+   "h": "fd0751cc7608673b",
+   "t": "탄핵인용자신없다던김의겸탄핵소추단서자진사임",
+   "title": "‘曺 탄핵 인용 자신 없다’던 與김의겸, 탄핵소추단서 자진 사임",
+   "at": "2026-12-30T16:21:08+09:00",
+   "link": "https://www.chosun.com/economy/economy_general/2026/12/30/GRSGGNRQME3DGNDEGZQTMZBUHA/",
+   "msg_id": 61396,
+   "feed": "조선일보 경제"
+  },
+  {
+   "h": "9e38f1ce72eb96bc",
+   "t": "원달러환율달러강세에1333원미국fomc의사록주목",
+   "title": "원/달러 환율, 달러 강세에 1,333원…미국 FOMC 의사록 주목",
+   "at": "2026-12-30T16:22:09+09:00",
+   "link": "https://www.yna.co.kr/view/AKR20261230139800002",
+   "msg_id": 61397,
+   "feed": "연합뉴스 마켓+"
+  },
+  {
+   "h": "77ec4e696adce727",
+   "t": "스페이스x위성605기로달통신망구축스타링크잇는다",
+   "title": "스페이스X, 위성 605기로 달 통신망 구축…‘스타링크’ 잇는다",
+   "at": "2026-12-30T16:23:10+09:00",
+   "link": "https://www.donga.com/news/Economy/article/all/20261230/135291555/1",
+   "msg_id": 61398,
+   "feed": "동아일보 경제"
   }
  ],
- "updated_at": "2026-12-30T15:18:12+09:00",
+ "updated_at": "2026-12-30T16:23:10+09:00",
  "last_us_at": "2026-12-30T15:18:12+09:00"
 }
