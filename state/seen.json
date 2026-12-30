@@ -2,42 +2,6 @@
  "version": 2,
  "sent": [
   {
-   "h": "caea21f89edec5e9",
-   "t": "thesantaclausrallylooksindoubthereshowtohedge",
-   "title": "The 'Santa Claus' rally looks in doubt. Here's how to hedge",
-   "at": "2026-12-17T07:48:51+09:00",
-   "link": "https://www.cnbc.com/2026/12/16/santa-claus-rally-qqq-put-spread-hedge.html",
-   "msg_id": 60772,
-   "feed": "CNBC 톱뉴스"
-  },
-  {
-   "h": "60e6d19f63106f52",
-   "t": "kalshitradersgivenearly50oddsthatbitcoinhits25000before100000",
-   "title": "Kalshi traders give nearly 50% odds that bitcoin hits $25,000 before $100,000",
-   "at": "2026-12-17T07:49:52+09:00",
-   "link": "https://www.cnbc.com/2026/12/16/nearly-50percent-odds-that-bitcoin-hits-25000-before-100000-per-kalshi-.html",
-   "msg_id": 60773,
-   "feed": "CNBC 톱뉴스"
-  },
-  {
-   "h": "dbd558641b17bd07",
-   "t": "연합뉴스이시각헤드라인0730",
-   "title": "[연합뉴스 이 시각 헤드라인] - 07:30",
-   "at": "2026-12-17T07:50:52+09:00",
-   "link": "https://www.yna.co.kr/view/AKR20261217016800011",
-   "msg_id": 60774,
-   "feed": "연합뉴스 경제"
-  },
-  {
-   "h": "3fea6384347dde00",
-   "t": "연준보먼부의장물가면밀히주시ai금융안정위협도지적",
-   "title": "연준 보먼 부의장 \"물가 면밀히 주시\"…AI 금융안정 위협도 지적",
-   "at": "2026-12-17T07:51:53+09:00",
-   "link": "https://www.yna.co.kr/view/AKR20261217019600009",
-   "msg_id": 60775,
-   "feed": "연합뉴스 마켓+"
-  },
-  {
    "h": "662e6193769263c8",
    "t": "중구한양수도성곽세계유산등재신청철회하라",
    "title": "중구 \"'한양 수도성곽' 세계유산 등재신청 철회하라\"",
@@ -4500,8 +4464,44 @@
    "link": "https://www.yna.co.kr/view/AKR20261230076700002",
    "msg_id": 61373,
    "feed": "연합뉴스 마켓+"
+  },
+  {
+   "h": "0fb8c89f53f9ade7",
+   "t": "대통령이골프쳤던태릉cc에아파트6800가구유네스코문턱넘고2029년착공",
+   "title": "대통령이 골프 쳤던 태릉CC에 아파트 6800가구…유네스코 문턱 넘고 2029년 착공",
+   "at": "2026-12-30T11:42:15+09:00",
+   "link": "https://www.chosun.com/economy/realty/realestate_news/2026/12/30/GU4GEZLDMI3DGYZZGU3WGNRVGY/",
+   "msg_id": 61374,
+   "feed": "조선일보 경제"
+  },
+  {
+   "h": "74aa8d1dd5508500",
+   "t": "동부건설3천213억규모sksk하이닉스용인반도체클러스터수주",
+   "title": "동부건설, 3천213억 규모 SK하이닉스 용인반도체클러스터 수주",
+   "at": "2026-12-30T11:43:16+09:00",
+   "link": "https://www.yna.co.kr/view/AKR20261230089400003",
+   "msg_id": 61375,
+   "feed": "연합뉴스 경제"
+  },
+  {
+   "h": "0d83bde6bcdd7768",
+   "t": "노란우산개인정보추가유출주민번호외국인등록번호등",
+   "title": "[속보] 노란우산, 개인정보 추가 유출…주민번호·외국인등록번호 등",
+   "at": "2026-12-30T11:44:16+09:00",
+   "link": "https://www.yna.co.kr/view/AKR20261230091000030",
+   "msg_id": 61376,
+   "feed": "연합뉴스 마켓+"
+  },
+  {
+   "h": "54916e8aa0c94a88",
+   "t": "장동혁대학생시국선언은거스를수없는시대의물결거부하면생존못해",
+   "title": "장동혁 “대학생 시국선언은 거스를 수 없는 시대의 물결…거부하면 생존 못 해”",
+   "at": "2026-12-30T11:45:18+09:00",
+   "link": "https://www.chosun.com/economy/economy_general/2026/12/30/GMZTIZLEGU2GMYTCGFSWIMBZGU/",
+   "msg_id": 61377,
+   "feed": "조선일보 경제"
   }
  ],
- "updated_at": "2026-12-30T11:02:25+09:00",
+ "updated_at": "2026-12-30T11:45:18+09:00",
  "last_us_at": "2026-12-30T10:05:21+09:00"
 }
